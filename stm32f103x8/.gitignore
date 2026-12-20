@@ -89,10 +89,14 @@ Makefile
 
 # Proteus project backups
 Proteus/Project Backups/
+**/Project Backups/
 *.pdsprj
+*.pdsprj.*.workspace
 
 # User-local IDE artifacts
 FreeRTOS/*/.project
 Proteus/sdcard.mmc
 Simulation/**/.settings/
 Simulation/**/.launch
+**/.settings/language.settings.xml
+**/.settings/*.sfrview.prefs

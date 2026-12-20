@@ -18,7 +18,7 @@ The workshop notebooks are English-language, hands-on companions to the 14 Frenc
 | 7. Single-channel PWM | [PWM 001](PWM/workshop_pwm_001.ipynb) | `STM32F103C8T6_TIM_PWM_Output` | Calculate the actual carrier frequency and CCR duty |
 | 8. Multi-channel PWM | [PWM 002](PWM/workshop_pwm_002.ipynb) | `STM32F103C8T6_TIM_PWM_Output` / `STM32F103C8T6_leds_rgb_ex1` | Share one period across channels; contrast hardware PWM with GPIO toggling |
 | 9. Timer DMA / advanced modes | [PWM 003](PWM/workshop_pwm_003.ipynb), then [TIM 003](TIM/workshop_tim_003.ipynb) | `STM32F103C8T6_Basic_Timer_IT` | Trace update-triggered DMA; identify what is and is not complementary PWM |
-| 10. ADC integration | [ADC workshops](ADC/) | ADC projects listed below | Begin with one-shot polling, then interrupt; use TIM trigger lessons only after clock and timing math |
+| 10. ADC integration | [ADC workshops](ADC/README.md) | ADC projects listed below | Begin with one-shot polling, then interrupt; use TIM trigger lessons only after clock and timing math |
 
 Stages 5–9 assume the learner can read CubeMX's clock tree and pinout. TIM capture, encoder, synchronization, center-aligned PWM, and power-stage features are extensions; the current project set does not provide complete, verified examples for all of them.
 

@@ -16,9 +16,9 @@ PWM is a timer output-compare mode. The STM32F103C8T6 has PWM-capable channels o
 
 ## Progressive workshop sequence
 
-1. `workshop_pwm_001.ipynb` — edge-aligned PWM, frequency/duty calculation, polarity
-2. `workshop_pwm_002.ipynb` — multiple channels, runtime duty update, preload
-3. `workshop_pwm_003.ipynb` — center-aligned and TIM1 complementary/dead-time features
+1. [PWM 001 — Single-Channel PWM](workshop_pwm_001.ipynb) — edge-aligned PWM, frequency/duty calculation, and polarity.
+2. [PWM 002 — Multi-Channel PWM](workshop_pwm_002.ipynb) — shared periods, runtime duty updates, and preload.
+3. [PWM 003 — Advanced PWM and DMA](workshop_pwm_003.ipynb) — center-aligned and TIM1 complementary/dead-time features.
 
 ## Existing project anchors
 

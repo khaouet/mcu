@@ -17,9 +17,9 @@ Timer examples target the STM32F103C8T6 medium-density device. This MCU provides
 
 ## Progressive workshop sequence
 
-1. `workshop_tim_001.ipynb` — periodic time base, update event, interrupt and timing math
-2. `workshop_tim_002.ipynb` — output compare and input capture
-3. `workshop_tim_003.ipynb` — encoder, synchronization, one-pulse, and TIM1 advanced features
+1. [TIM 001 — Basic Time Base](workshop_tim_001.ipynb) — periodic time base, update event, interrupt and timing math.
+2. [TIM 002 — Output Compare and Input Capture](workshop_tim_002.ipynb) — compare events and captured timestamps.
+3. [TIM 003 — Advanced Timer Features](workshop_tim_003.ipynb) — encoder, synchronization, one-pulse, and TIM1 advanced features.
 
 ## Existing project anchors and gaps
 

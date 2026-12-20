@@ -18,9 +18,9 @@ On STM32F1 the GPIO mode encoding differs from newer STM32 families. HAL `GPIO_M
 
 ## Workshop sequence
 
-1. `workshop_gpio_001.ipynb` — PA4 output, PB9 input bias, and push-pull/open-drain
-2. `workshop_gpio_002.ipynb` — PB9 polling, EXTI9 edge selection, and debounce
-3. `workshop_gpio_003.ipynb` — TIM2 alternate function, AFIO remap, and pin conflicts
+1. [GPIO 001 — Digital Output and Input](workshop_gpio_001.ipynb) — PA4 output, PB9 input bias, and push-pull/open-drain.
+2. [GPIO 002 — Polling and EXTI](workshop_gpio_002.ipynb) — PB9 polling, EXTI9 edge selection, and debounce.
+3. [GPIO 003 — Alternate Functions](workshop_gpio_003.ipynb) — TIM2 alternate function, AFIO remap, and pin conflicts.
 
 ## Existing project anchors
 

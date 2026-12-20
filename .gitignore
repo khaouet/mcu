@@ -63,3 +63,8 @@ scripts/
 
 # stm32 projects out of scope
 stm32f407/
+
+# Proteus simulation artifacts
+*.pdsprj
+*.pdsprj.*.workspace
+Project Backups/
