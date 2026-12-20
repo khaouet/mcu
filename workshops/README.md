@@ -18,7 +18,9 @@ The workshop notebooks are English-language, hands-on companions to the 14 Frenc
 | 7. Single-channel PWM | [PWM 001](PWM/workshop_pwm_001.ipynb) | `STM32F103C8T6_TIM_PWM_Output` | Calculate the actual carrier frequency and CCR duty |
 | 8. Multi-channel PWM | [PWM 002](PWM/workshop_pwm_002.ipynb) | `STM32F103C8T6_TIM_PWM_Output` / `STM32F103C8T6_leds_rgb_ex1` | Share one period across channels; contrast hardware PWM with GPIO toggling |
 | 9. Timer DMA / advanced modes | [PWM 003](PWM/workshop_pwm_003.ipynb), then [TIM 003](TIM/workshop_tim_003.ipynb) | `STM32F103C8T6_Basic_Timer_IT` | Trace update-triggered DMA; identify what is and is not complementary PWM |
-| 10. ADC integration | [ADC workshops](ADC/README.md) | ADC projects listed below | Begin with one-shot polling, then interrupt; use TIM trigger lessons only after clock and timing math |
+| 10. DMA fundamentals and UART | [DMA 001](DMA/workshop_dma_001.ipynb), then [DMA 002](DMA/workshop_dma_002.ipynb) | Create CubeMX projects | Learn memory-to-memory transfers, fixed channel mapping, UART DMA, and IDLE-based RX |
+| 11. ADC integration | [ADC workshops](ADC/README.md) | ADC projects listed below | Begin with one-shot polling, then scan mode; use timer triggers after clock and timing math |
+| 12. Circular DMA buffers | [DMA 003](DMA/workshop_dma_003.ipynb) after [ADC 002](ADC/workshop_adc_002.ipynb) | ADC scan project | Process completed buffer halves without racing DMA |
 
 Stages 5–9 assume the learner can read CubeMX's clock tree and pinout. TIM capture, encoder, synchronization, center-aligned PWM, and power-stage features are extensions; the current project set does not provide complete, verified examples for all of them.
 
@@ -32,7 +34,7 @@ Stages 5–9 assume the learner can read CubeMX's clock tree and pinout. TIM cap
 
 ## Repository project review
 
-All 15 `.ioc` projects under `stm32f103x8/` declare the C8T6 target: 14 CubeIDE projects and one CMake project. Use these projects as evidence for what the repository currently demonstrates; several are deliberately marked below as review/repair exercises rather than reference-quality solutions.
+All 14 `.ioc` projects under `stm32f103x8/` declare the C8T6 target. Use these projects as evidence for what the repository currently demonstrates; several are deliberately marked below as review/repair exercises rather than reference-quality solutions.
 
 | Project | Type | Current example | Teaching use / review note |
 |---|---|---|---|
@@ -41,9 +43,6 @@ All 15 `.ioc` projects under `stm32f103x8/` declare the C8T6 target: 14 CubeIDE 
 | [`STM32F103C8T6_Interrupt_push_buuton`](../stm32f103x8/STM32F103C8T6_Interrupt_push_buuton/) | CubeIDE | PB9 EXTI9 and TIM4 update interrupt | Review only: unconditional timer start, application GPIO in callbacks, no pull or debounce. |
 | [`STM32F103C8T6_External_Interrupt`](../stm32f103x8/STM32F103C8T6_External_Interrupt/) | CubeIDE | Multi-pin external-interrupt exercise | Review input biasing and shared callback behavior before wiring. |
 | [`STM32F103x6_ReadPin_ex1`](../stm32f103x8/STM32F103x6_ReadPin_ex1/) | CubeIDE | Reads PA4 and drives PB12 | No internal input pull; 72 MHz operation depends on the external HSE. |
-| [`STM32_F103C6T6_projet0`](../stm32f103x8/STM32_F103C6T6_projet0/) | CubeIDE | Polls PA4 and drives PB12 at HSI 8 MHz | Provide a defined input level; the legacy project name is retained. |
-| [`STM32F103C8T6_BUILT_IN_LED`](../stm32f103x8/STM32F103C8T6_BUILT_IN_LED/) | CMake | Built-in LED project | Generated project currently has no LED toggle behavior in its application loop. |
-| [`STM32FC8T6_Startup`](../stm32f103x8/STM32FC8T6_Startup/) | CubeIDE | Startup / ITM-SWO output | `printf` output is not UART; SWO/debug setup is required. |
 | [`STM32F103C8T_Basic_Timer`](../stm32f103x8/STM32F103C8T_Basic_Timer/) | CubeIDE | TIM4 counter and custom polling `delay_ms` | PSC=7199 makes a 10 kHz counter; the helper waits `ms` ticks, about `ms/10`. 16-bit ARR gives a 6.5536 s update period. |
 | [`STM32F103C8T6_Basic_Timer_IT`](../stm32f103x8/STM32F103C8T6_Basic_Timer_IT/) | CubeIDE | TIM1_CH4 PWM with update-triggered DMA changing CCR4 | Despite the name, this is PWM+DMA, not a basic timer-interrupt lesson; active-low output and no complementary CH4. PA11 may conflict with USB D−. |
 | [`STM32F103C8T6_TIM_PWM_Output`](../stm32f103x8/STM32F103C8T6_TIM_PWM_Output/) | CubeIDE | TIM2 CH1–CH3 on PA0–PA2; live CCR updates | Primary PWM example. PSC=139 and ARR=255 yield about 2.009 kHz with a 72 MHz TIM2 clock. |
@@ -53,3 +52,15 @@ All 15 `.ioc` projects under `stm32f103x8/` declare the C8T6 target: 14 CubeIDE 
 | [`STM32F103C8Txx_ADC_Conversion`](../stm32f103x8/STM32F103C8Txx_ADC_Conversion/) | CubeIDE | ADC scan configured for three ranks | Review exercise: channel 4 is configured for all ranks; one non-continuous conversion starts only once. |
 
 The workshops explain these issues and provide a safer learning sequence; this pass does not rewrite the CubeMX/CubeIDE example projects or assume their physical board wiring.
+
+## Student test schematics
+
+Each hardware category has one consolidated wiring reference. Open a category README for the full-size diagram and experiment-specific notes.
+
+| Category | Wiring reference |
+|---|---|
+| [GPIO](GPIO/README.md) | [GPIO schematic](GPIO/gpio_test_wiring.svg) |
+| [TIM](TIM/README.md) | [TIM schematic](TIM/tim_test_schematic.svg) |
+| [PWM](PWM/README.md) | [PWM schematic](PWM/pwm_test_schematic.svg) |
+| [ADC](ADC/README.md) | [ADC schematic](ADC/adc_test_schematic.svg) |
+| [DMA](DMA/README.md) | [DMA schematic](DMA/dma_test_schematic.svg) |

@@ -15,7 +15,7 @@ F103 C6 examples in this repository are adapted to the C8T6 target where project
 
 ### STM32F103 project layout
 
-All 15 STM32F103C8T6 CubeMX projects are consolidated under [`stm32f103x8/`](stm32f103x8/): 14 CubeIDE projects and one CMake project. Their `.ioc` files identify `STM32F103C8T6`; applicable CMSIS selections and C8 linker regions are checked by the repository validator. Some directory names retain historical C6/x6 labels, but the configured MCU target is C8T6.
+All 14 available STM32F103C8T6 CubeMX projects are consolidated under [`stm32f103x8/`](stm32f103x8/). Their `.ioc` files identify `STM32F103C8T6`; applicable CMSIS selections and C8 linker regions are checked by the repository validator. Some directory names retain historical C6/x6 labels, but the configured MCU target is C8T6.
 
 The STM32F407 examples remain separate, including the F407 project under `stm32-cmake/`. `cube2/` is not part of this C8T6 project set. See [`stm32f103x8/README.md`](stm32f103x8/README.md) for the project index and learning areas.
 

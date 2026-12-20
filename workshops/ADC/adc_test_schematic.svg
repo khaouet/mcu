@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1120" viewBox="0 0 1440 1120" role="img" aria-labelledby="title desc">
+  <title id="title">STM32F103C8T6 ADC workshop test schematic</title>
+  <desc id="desc">KiCad-style wiring reference for a PA0 potentiometer, multi-channel ADC scan and injected inputs, timer-triggered conversion, and the dual-ADC PA5 test.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; fill: #202020; }
+    .page { fill: #fff; stroke: #222; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #555; stroke-width: 1; }
+    .wire { fill: none; stroke: #008000; stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
+    .internal { fill: none; stroke: #008000; stroke-width: 2.5; stroke-dasharray: 8 6; }
+    .symbol { fill: none; stroke: #0000cc; stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .led-circle { fill: #fff4bf; stroke: #0000cc; stroke-width: 2.5; }
+    .led-diode { fill: #ffd34e; stroke: #0000cc; stroke-width: 2.5; }
+    .light-ray { fill: none; stroke: #d18800; stroke-width: 2.5; stroke-linecap: round; }
+    .light-head { fill: #e2a100; stroke: #d18800; stroke-width: 1; }
+    .module { fill: #fff; stroke: #0000cc; stroke-width: 2.5; }
+    .pin { fill: #0000cc; font-size: 15px; font-weight: 700; }
+    .heading { font-size: 22px; font-weight: 700; }
+    .subheading { font-size: 16px; font-weight: 700; }
+    .label { font-size: 14px; }
+    .small { font-size: 12px; }
+    .tiny { font-size: 10px; }
+    .ref { fill: #a00000; font-size: 13px; font-weight: 700; }
+    .note { fill: #f7f7f7; stroke: #888; stroke-width: 1; }
+  </style>
+
+  <rect class="page" x="18" y="18" width="1404" height="1084"/>
+  <rect class="frame" x="40" y="40" width="1360" height="1040"/>
+  <text class="heading" x="62" y="76">STM32F103C8T6 ADC workshops - student test wiring</text>
+  <text class="small" x="62" y="99">Use only the channels listed for the active lesson. Analog sources and board must share GND; keep every input between 0 and VDDA.</text>
+
+  <rect class="frame" x="58" y="118" width="1324" height="236"/>
+  <text class="subheading" x="78" y="147">A. ADC 001 / 005 - PA0 potentiometer; optional PA4 alarm LED</text>
+  <rect class="module" x="84" y="174" width="266" height="147"/>
+  <text class="ref" x="102" y="200">U1</text>
+  <text class="subheading" x="145" y="200">Blue Pill</text>
+  <text class="small" x="112" y="223">STM32F103C8T6</text>
+  <line class="symbol" x1="350" y1="258" x2="375" y2="258"/>
+  <text class="pin" x="385" y="245">PA0 / ADC1_IN0</text>
+  <line class="symbol" x1="350" y1="300" x2="375" y2="300"/>
+  <text class="pin" x="385" y="287">PA4 / LED (ADC 005 only)</text>
+
+  <text class="ref" x="617" y="202">RV1</text>
+  <text class="label" x="660" y="202">10 kΩ potentiometer</text>
+  <path class="symbol" d="M715 222 V236 M715 274 V289 M715 236 L703 242 L727 248 L703 254 L727 260 L703 266 L715 274"/>
+  <path class="wire" d="M375 258 H570 V255 H699"/>
+  <path class="symbol" d="M715 222 H752 M715 289 H752"/>
+  <text class="small" x="763" y="227">3V3</text>
+  <text class="small" x="763" y="294">GND</text>
+  <path class="symbol" d="M699 255 H715"/>
+  <text class="tiny" x="607" y="319">Wiper to PA0; pot ends to 3V3 and GND</text>
+
+  <path class="wire" d="M375 300 H478"/>
+  <rect class="symbol" x="478" y="287" width="52" height="26"/>
+  <path class="wire" d="M530 300 H561"/>
+  <circle class="led-circle" cx="579" cy="300" r="18"/>
+  <path class="led-diode" d="M564 287 L597 300 L564 313 Z M597 282 V318"/>
+  <path class="wire" d="M597 300 H620 V326"/>
+  <path class="light-ray" d="M572 279 L582 269 M583 279 L593 269"/>
+  <path class="light-head" d="M586 265 L579 267 L584 272 Z M597 265 L590 267 L595 272 Z"/>
+  <path class="symbol" d="M602 326 H638 M608 333 H632 M614 340 H626"/>
+  <text class="ref" x="482" y="280">R1</text>
+  <text class="tiny" x="482" y="326">330 ohm</text>
+  <text class="small" x="642" y="305">D1 optional</text>
+
+  <rect class="frame" x="58" y="370" width="1324" height="354"/>
+  <text class="subheading" x="78" y="399">B. ADC 002 / 003 / 006 - scan sources and injected-channel extension</text>
+  <text class="small" x="78" y="421">Connect one 0–3.3 V potentiometer, sensor, or supply per active analog input. The PA5/PA6 pair is only needed for ADC 006.</text>
+  <rect class="module" x="84" y="446" width="274" height="228"/>
+  <text class="ref" x="102" y="472">U2</text>
+  <text class="subheading" x="145" y="472">Blue Pill</text>
+  <text class="small" x="112" y="495">STM32F103C8T6</text>
+  <line class="symbol" x1="358" y1="520" x2="382" y2="520"/>
+  <text class="pin" x="392" y="507">PA0 / IN0</text>
+  <line class="symbol" x1="358" y1="557" x2="382" y2="557"/>
+  <text class="pin" x="392" y="544">PA1 / IN1</text>
+  <line class="symbol" x1="358" y1="594" x2="382" y2="594"/>
+  <text class="pin" x="392" y="581">PA4 / IN4</text>
+  <line class="symbol" x1="358" y1="631" x2="382" y2="631"/>
+  <text class="pin" x="392" y="618">PA5 / IN5 *</text>
+  <line class="symbol" x1="358" y1="668" x2="382" y2="668"/>
+  <text class="pin" x="392" y="655">PA6 / IN6 *</text>
+  <path class="wire" d="M382 520 H682"/>
+  <path class="wire" d="M382 557 H682"/>
+  <path class="wire" d="M382 594 H682"/>
+  <path class="wire" d="M382 631 H682"/>
+  <path class="wire" d="M382 668 H682"/>
+  <rect class="module" x="682" y="491" width="278" height="184"/>
+  <text class="ref" x="700" y="517">J2–J6</text>
+  <text class="label" x="755" y="517">Analog source inputs</text>
+  <text class="small" x="700" y="545">J2: 0–3.3 V → PA0 (IN0)</text>
+  <text class="small" x="700" y="571">J3: 0–3.3 V → PA1 (IN1)</text>
+  <text class="small" x="700" y="597">J4: 0–3.3 V → PA4 (IN4)</text>
+  <text class="small" x="700" y="623">J5/J6: PA5/PA6 for ADC 006</text>
+  <text class="tiny" x="700" y="650">All source returns → common GND</text>
+  <rect class="note" x="990" y="464" width="355" height="195"/>
+  <text class="label" x="1008" y="491">Rank mapping by lesson</text>
+  <text class="small" x="1008" y="518">ADC 002: PA0, PA1, PA4</text>
+  <text class="small" x="1008" y="543">ADC 003: add PA5 as Rank 4</text>
+  <text class="small" x="1008" y="568">ADC 006: PA0/1/4 regular;</text>
+  <text class="small" x="1008" y="590">PA5/PA6 injected inputs</text>
+  <text class="tiny" x="1008" y="624">* Do not configure unused inputs.</text>
+  <text class="tiny" x="1008" y="642">Check PA4 board circuitry/source impedance.</text>
+  <text class="tiny" x="78" y="701">Use ADC analog mode, suitable sampling time, and low-impedance sources. Never connect an LED or digital output to an active ADC pin.</text>
+
+  <rect class="frame" x="58" y="740" width="1324" height="286"/>
+  <text class="subheading" x="78" y="769">C. ADC 004 / 007 - PA5 source with internal TIM3 trigger</text>
+  <text class="small" x="78" y="791">TIM3 TRGO is an internal event: it does not require an external trigger wire to ADC1.</text>
+  <rect class="module" x="84" y="816" width="315" height="159"/>
+  <text class="ref" x="102" y="843">U3</text>
+  <text class="subheading" x="145" y="843">Blue Pill</text>
+  <text class="small" x="112" y="866">STM32F103C8T6</text>
+  <line class="symbol" x1="399" y1="915" x2="426" y2="915"/>
+  <text class="pin" x="436" y="902">PA5 / ADC1_IN5</text>
+  <path class="wire" d="M426 915 H590"/>
+  <rect class="module" x="590" y="882" width="244" height="70"/>
+  <text class="ref" x="608" y="908">J7</text>
+  <text class="small" x="649" y="908">0–3.3 V analog source</text>
+  <text class="tiny" x="608" y="936">Source ground → board GND</text>
+  <rect class="module" x="890" y="816" width="190" height="72"/>
+  <text class="small" x="908" y="846">TIM3 update</text>
+  <text class="tiny" x="908" y="868">TRGO (10 Hz in ADC 004)</text>
+  <rect class="module" x="1140" y="816" width="204" height="72"/>
+  <text class="small" x="1158" y="846">ADC1 trigger</text>
+  <text class="tiny" x="1158" y="868">ADC 004 / regular group</text>
+  <path class="internal" d="M1080 852 H1140"/>
+  <rect class="note" x="890" y="910" width="454" height="66"/>
+  <text class="small" x="908" y="936">ADC 007: PA5 is sampled by ADC1 and ADC2 together;</text>
+  <text class="small" x="908" y="957">TIM3 TRGO paces the dual-ADC DMA acquisition.</text>
+
+  <rect class="note" x="58" y="1037" width="1324" height="34"/>
+  <text class="small" x="76" y="1059">Common debug wiring: ST-Link SWDIO → PA13, SWCLK → PA14, GND → board GND. Keep the analog source and MCU grounds common.</text>
+</svg>

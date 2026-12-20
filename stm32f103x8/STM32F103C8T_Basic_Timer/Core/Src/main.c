@@ -271,16 +271,32 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 
 void delay_ms(uint16_t ms)
 {
-    // 1. Reset the timer counter to 0
+    uint32_t target_ticks = (uint32_t)ms * 10U;
+    uint32_t elapsed_ticks = 0U;
+    uint32_t previous = 0U;
+
     __HAL_TIM_SET_COUNTER(&htim4, 0);
-
-    // 2. Start the timer in polling mode
     HAL_TIM_Base_Start(&htim4);
+    previous = __HAL_TIM_GET_COUNTER(&htim4);
 
-    // 3. Wait until the counter reaches the desired value
-    while (__HAL_TIM_GET_COUNTER(&htim4) < ms);
+    while (elapsed_ticks < target_ticks)
+    {
+        uint32_t current = __HAL_TIM_GET_COUNTER(&htim4);
+        uint32_t delta;
 
-    // 4. Stop the timer
+        if (current >= previous)
+        {
+            delta = current - previous;
+        }
+        else
+        {
+            delta = (65536U - previous) + current;
+        }
+
+        elapsed_ticks += delta;
+        previous = current;
+    }
+
     HAL_TIM_Base_Stop(&htim4);
 }
 

@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1020" viewBox="0 0 1440 1020" role="img" aria-labelledby="title desc">
+  <title id="title">STM32F103C8T6 PWM workshop test schematic</title>
+  <desc id="desc">KiCad-style wiring reference for a TIM2 single-channel LED and scope test, a common-anode RGB LED on three PWM channels, and TIM1 PWM/DMA plus a logic-only complementary-output extension.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; fill: #202020; }
+    .page { fill: #fff; stroke: #222; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #555; stroke-width: 1; }
+    .wire { fill: none; stroke: #008000; stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
+    .symbol { fill: none; stroke: #0000cc; stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .led-circle { fill: #fff4bf; stroke: #0000cc; stroke-width: 2.5; }
+    .led-diode { fill: #ffd34e; stroke: #0000cc; stroke-width: 2.5; }
+    .light-ray { fill: none; stroke: #d18800; stroke-width: 2.5; stroke-linecap: round; }
+    .light-head { fill: #e2a100; stroke: #d18800; stroke-width: 1; }
+    .module { fill: #fff; stroke: #0000cc; stroke-width: 2.5; }
+    .pin { fill: #0000cc; font-size: 15px; font-weight: 700; }
+    .heading { font-size: 22px; font-weight: 700; }
+    .subheading { font-size: 16px; font-weight: 700; }
+    .label { font-size: 14px; }
+    .small { font-size: 12px; }
+    .tiny { font-size: 10px; }
+    .ref { fill: #a00000; font-size: 13px; font-weight: 700; }
+    .junction { fill: #008000; stroke: none; }
+    .note { fill: #f7f7f7; stroke: #888; stroke-width: 1; }
+  </style>
+
+  <rect class="page" x="18" y="18" width="1404" height="984"/>
+  <rect class="frame" x="40" y="40" width="1360" height="940"/>
+  <text class="heading" x="62" y="76">STM32F103C8T6 PWM workshops - student test wiring</text>
+  <text class="small" x="62" y="99">Select the panel for the active CubeMX project. Share GND with probes and use a series resistor for each LED die.</text>
+
+  <rect class="frame" x="58" y="118" width="1324" height="220"/>
+  <text class="subheading" x="78" y="147">A. PWM 001 - TIM2_CH1 / PA0 single-channel test</text>
+  <rect class="module" x="86" y="171" width="270" height="132"/>
+  <text class="ref" x="103" y="197">U1</text>
+  <text class="subheading" x="145" y="197">Blue Pill</text>
+  <text class="small" x="113" y="220">STM32F103C8T6</text>
+  <line class="symbol" x1="356" y1="250" x2="382" y2="250"/>
+  <text class="pin" x="392" y="237">PA0 / TIM2_CH1</text>
+  <line class="symbol" x1="356" y1="290" x2="382" y2="290"/>
+  <text class="pin" x="392" y="277">GND</text>
+  <path class="wire" d="M382 250 H487"/>
+  <rect class="symbol" x="487" y="237" width="54" height="26"/>
+  <path class="wire" d="M541 250 H577"/>
+  <circle class="led-circle" cx="595" cy="250" r="18"/>
+  <path class="led-diode" d="M580 237 L613 250 L580 263 Z M613 235 V265"/>
+  <path class="wire" d="M613 250 H672 V279"/>
+  <path class="light-ray" d="M588 229 L598 219 M599 229 L609 219"/>
+  <path class="light-head" d="M602 215 L595 217 L600 222 Z M613 215 L606 217 L611 222 Z"/>
+  <path class="symbol" d="M653 279 H691 M659 286 H685 M665 293 H679"/>
+  <circle class="junction" cx="672" cy="250" r="4"/>
+  <path class="wire" d="M672 250 H904"/>
+  <rect class="module" x="904" y="188" width="260" height="83"/>
+  <text class="ref" x="922" y="214">XSC1</text>
+  <text class="label" x="964" y="214">Scope / logic analyzer</text>
+  <text class="small" x="922" y="244">CH1 at PA0; ground clip to GND</text>
+  <text class="ref" x="488" y="229">R1</text>
+  <text class="small" x="488" y="280">330 ohm</text>
+  <text class="ref" x="576" y="214">D1</text>
+  <text class="small" x="700" y="273">Optional LED, anode toward PA0</text>
+  <text class="tiny" x="78" y="326">LED is qualitative; use the scope to verify carrier frequency and duty. Common ST-Link wiring: PA13, PA14, GND.</text>
+
+  <rect class="frame" x="58" y="352" width="1324" height="318"/>
+  <text class="subheading" x="78" y="381">B. PWM 002 - TIM2_CH1–CH3 / PA0–PA2 common-anode RGB test</text>
+  <text class="small" x="78" y="403">Three outputs share one timer period. Each cathode has its own current-limiting resistor; common anode goes to 3.3 V.</text>
+  <rect class="module" x="86" y="430" width="270" height="195"/>
+  <text class="ref" x="103" y="456">U2</text>
+  <text class="subheading" x="145" y="456">Blue Pill</text>
+  <text class="small" x="113" y="479">STM32F103C8T6</text>
+  <line class="symbol" x1="356" y1="505" x2="382" y2="505"/>
+  <text class="pin" x="392" y="492">PA0 / TIM2_CH1</text>
+  <line class="symbol" x1="356" y1="550" x2="382" y2="550"/>
+  <text class="pin" x="392" y="537">PA1 / TIM2_CH2</text>
+  <line class="symbol" x1="356" y1="595" x2="382" y2="595"/>
+  <text class="pin" x="392" y="582">PA2 / TIM2_CH3</text>
+
+  <path class="wire" d="M382 505 H545"/>
+  <rect class="symbol" x="545" y="492" width="52" height="26"/>
+  <path class="wire" d="M597 505 H607"/>
+  <circle class="led-circle" cx="626" cy="505" r="19"/>
+  <path class="led-diode" d="M645 492 L607 505 L645 518 Z M607 490 V520"/>
+  <path class="wire" d="M645 505 H755 V550"/>
+  <path class="light-ray" d="M622 484 L632 474 M633 484 L643 474"/>
+  <path class="light-head" d="M636 470 L629 472 L634 477 Z M647 470 L640 472 L645 477 Z"/>
+  <path class="wire" d="M382 550 H545"/>
+  <rect class="symbol" x="545" y="537" width="52" height="26"/>
+  <path class="wire" d="M597 550 H607"/>
+  <circle class="led-circle" cx="626" cy="550" r="19"/>
+  <path class="led-diode" d="M645 537 L607 550 L645 563 Z M607 535 V565"/>
+  <path class="wire" d="M645 550 H755"/>
+  <path class="light-ray" d="M622 529 L632 519 M633 529 L643 519"/>
+  <path class="light-head" d="M636 515 L629 517 L634 522 Z M647 515 L640 517 L645 522 Z"/>
+  <path class="wire" d="M382 595 H545"/>
+  <rect class="symbol" x="545" y="582" width="52" height="26"/>
+  <path class="wire" d="M597 595 H607"/>
+  <circle class="led-circle" cx="626" cy="595" r="19"/>
+  <path class="led-diode" d="M645 582 L607 595 L645 608 Z M607 580 V610"/>
+  <path class="wire" d="M645 595 H755 V550"/>
+  <path class="light-ray" d="M622 574 L632 564 M633 574 L643 564"/>
+  <path class="light-head" d="M636 560 L629 562 L634 567 Z M647 560 L640 562 L645 567 Z"/>
+  <path class="wire" d="M755 550 H790"/>
+  <path class="symbol" d="M790 550 V520 M773 520 H807 M779 513 H801 M785 506 H795"/>
+  <text class="ref" x="552" y="484">R2</text>
+  <text class="small" x="535" y="530">330R / channel</text>
+  <text class="ref" x="659" y="487">D2 red</text>
+  <text class="ref" x="659" y="532">D3 green</text>
+  <text class="ref" x="659" y="577">D4 blue</text>
+  <text class="label" x="768" y="484">3V3</text>
+  <rect class="module" x="904" y="466" width="300" height="128"/>
+  <text class="ref" x="922" y="492">J2</text>
+  <text class="label" x="965" y="492">RGB LED common anode</text>
+  <text class="small" x="922" y="520">A pins → 3V3; R/G/B cathodes</text>
+  <text class="small" x="922" y="542">→ 330R → PA0 / PA1 / PA2</text>
+  <text class="small" x="922" y="570">Probe PA0–PA2 one at a time.</text>
+  <text class="tiny" x="78" y="650">Common-anode channels are normally active-low. Confirm the LED package pinout; do not connect its common pin to GND.</text>
+
+  <rect class="frame" x="58" y="684" width="1324" height="276"/>
+  <text class="subheading" x="78" y="713">C. PWM 003 - TIM1_CH4 / PA11 update-DMA scope test</text>
+  <rect class="module" x="86" y="744" width="270" height="156"/>
+  <text class="ref" x="103" y="771">U3</text>
+  <text class="subheading" x="145" y="771">Blue Pill</text>
+  <text class="small" x="113" y="794">STM32F103C8T6</text>
+  <line class="symbol" x1="356" y1="835" x2="382" y2="835"/>
+  <text class="pin" x="392" y="822">PA11 / TIM1_CH4</text>
+  <line class="symbol" x1="356" y1="875" x2="382" y2="875"/>
+  <text class="pin" x="392" y="862">GND</text>
+  <path class="wire" d="M382 835 H750"/>
+  <rect class="module" x="750" y="790" width="250" height="89"/>
+  <text class="ref" x="768" y="817">XSC2</text>
+  <text class="label" x="812" y="817">Scope CH1</text>
+  <text class="small" x="768" y="847">Probe PA11; GND to board</text>
+  <rect class="note" x="1030" y="750" width="322" height="158"/>
+  <text class="label" x="1048" y="777">Optional TIM1 CH1/CH1N extension</text>
+  <text class="small" x="1048" y="803">PA8 and PB13 → separate high-Z</text>
+  <text class="small" x="1048" y="824">scope inputs; common GND.</text>
+  <text class="small" x="1048" y="850">Never tie outputs together or connect</text>
+  <text class="small" x="1048" y="871">a motor/bridge. Test logic-only first.</text>
+  <text class="tiny" x="78" y="931">PA11 is active-low in this exercise. TIM1_CH4 has no complementary CH4N output; PA11 may conflict with USB D−.</text>
+
+</svg>

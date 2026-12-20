@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="940" viewBox="0 0 1440 940" role="img" aria-labelledby="title desc">
+  <title id="title">STM32F103C8T6 DMA workshop test schematic</title>
+  <desc id="desc">KiCad-style wiring reference for an internal memory-to-memory DMA transfer, USART1 DMA with a USB-UART adapter, and ADC1 circular DMA using three analog sources.</desc>
+  <style>
+    text { font-family: "Liberation Sans", Arial, sans-serif; fill: #202020; }
+    .page { fill: #fff; stroke: #222; stroke-width: 1.5; }
+    .frame { fill: none; stroke: #555; stroke-width: 1; }
+    .wire { fill: none; stroke: #008000; stroke-width: 3; stroke-linecap: square; stroke-linejoin: miter; }
+    .internal { fill: none; stroke: #008000; stroke-width: 2.5; stroke-dasharray: 8 6; }
+    .symbol { fill: none; stroke: #0000cc; stroke-width: 2.5; stroke-linecap: square; stroke-linejoin: miter; }
+    .module { fill: #fff; stroke: #0000cc; stroke-width: 2.5; }
+    .pin { fill: #0000cc; font-size: 15px; font-weight: 700; }
+    .heading { font-size: 22px; font-weight: 700; }
+    .subheading { font-size: 16px; font-weight: 700; }
+    .label { font-size: 14px; }
+    .small { font-size: 12px; }
+    .tiny { font-size: 10px; }
+    .ref { fill: #a00000; font-size: 13px; font-weight: 700; }
+    .note { fill: #f7f7f7; stroke: #888; stroke-width: 1; }
+  </style>
+
+  <rect class="page" x="18" y="18" width="1404" height="904"/>
+  <rect class="frame" x="40" y="40" width="1360" height="860"/>
+  <text class="heading" x="62" y="76">STM32F103C8T6 DMA workshops - student test wiring</text>
+  <text class="small" x="62" y="99">DMA1 channels are fixed in the F1 hardware. Select one experiment at a time; all external signals share MCU ground.</text>
+
+  <rect class="frame" x="58" y="118" width="1324" height="207"/>
+  <text class="subheading" x="78" y="147">A. DMA 001 - memory-to-memory copy (no external signal wiring)</text>
+  <rect class="module" x="105" y="174" width="236" height="112"/>
+  <text class="ref" x="123" y="201">U1</text>
+  <text class="subheading" x="165" y="201">STM32F103C8T6</text>
+  <text class="small" x="123" y="226">CPU configures DMA1 Channel 1</text>
+  <text class="small" x="123" y="249">SRAM buffers are internal to MCU</text>
+  <rect class="module" x="425" y="178" width="205" height="88"/>
+  <text class="ref" x="463" y="204">Source</text>
+  <text class="label" x="463" y="231">SRAM buffer A</text>
+  <rect class="module" x="705" y="184" width="230" height="76"/>
+  <text class="ref" x="723" y="210">DMA1_CH1</text>
+  <text class="small" x="723" y="237">Memory-to-memory transfer</text>
+  <rect class="module" x="1010" y="178" width="214" height="88"/>
+  <text class="ref" x="1028" y="204">Destination</text>
+  <text class="label" x="1028" y="231">SRAM buffer B</text>
+  <path class="internal" d="M630 222 H705"/>
+  <path class="internal" d="M935 222 H1010"/>
+  <path class="wire" d="M691 215 L705 222 L691 229 Z"/>
+  <path class="wire" d="M996 215 L1010 222 L996 229 Z"/>
+  <text class="tiny" x="78" y="306">Use SWD for flash/debug only. Memory copy has no GPIO pins or external peripheral requests to connect.</text>
+
+  <rect class="frame" x="58" y="341" width="1324" height="245"/>
+  <text class="subheading" x="78" y="370">B. DMA 002 - USART1 TX/RX with a 3.3 V USB-UART adapter</text>
+  <rect class="module" x="86" y="394" width="300" height="158"/>
+  <text class="ref" x="104" y="421">U2</text>
+  <text class="subheading" x="146" y="421">Blue Pill</text>
+  <text class="small" x="114" y="444">STM32F103C8T6</text>
+  <line class="symbol" x1="386" y1="476" x2="412" y2="476"/>
+  <text class="pin" x="422" y="463">PA9 / USART1_TX</text>
+  <line class="symbol" x1="386" y1="516" x2="412" y2="516"/>
+  <text class="pin" x="422" y="503">PA10 / USART1_RX</text>
+  <line class="symbol" x1="386" y1="548" x2="412" y2="548"/>
+  <text class="pin" x="422" y="535">GND</text>
+  <path class="wire" d="M412 476 H946"/>
+  <path class="wire" d="M412 516 H946"/>
+  <path class="wire" d="M412 548 H878 V552 H946"/>
+  <rect class="module" x="946" y="414" width="300" height="150"/>
+  <text class="ref" x="964" y="441">J2</text>
+  <text class="subheading" x="1006" y="441">USB-UART adapter</text>
+  <text class="small" x="964" y="474">RXD ← PA9 / MCU TX</text>
+  <text class="small" x="964" y="509">TXD → PA10 / MCU RX</text>
+  <text class="small" x="964" y="545">GND ↔ MCU GND</text>
+  <rect class="note" x="1270" y="414" width="92" height="150"/>
+  <text class="tiny" x="1280" y="440">3.3 V</text>
+  <text class="tiny" x="1280" y="459">logic only</text>
+  <text class="tiny" x="1280" y="493">115200</text>
+  <text class="tiny" x="1280" y="512">8-N-1</text>
+  <text class="tiny" x="1280" y="546">No 5 V</text>
+  <text class="tiny" x="78" y="576">Connect adapter TX to MCU RX and adapter RX to MCU TX. Keep SWD available on PA13/PA14.</text>
+
+  <rect class="frame" x="58" y="602" width="1324" height="260"/>
+  <text class="subheading" x="78" y="631">C. DMA 003 - ADC1 scan with circular DMA buffer</text>
+  <text class="small" x="78" y="653">Use safe analog sources on PA0, PA1, and PA4. Keep each input within 0–VDDA (typically 3.3 V).</text>
+  <rect class="module" x="86" y="678" width="277" height="151"/>
+  <text class="ref" x="104" y="705">U3</text>
+  <text class="subheading" x="146" y="705">Blue Pill</text>
+  <text class="small" x="114" y="728">STM32F103C8T6</text>
+  <line class="symbol" x1="363" y1="760" x2="389" y2="760"/>
+  <text class="pin" x="399" y="747">PA0 / ADC1_IN0</text>
+  <line class="symbol" x1="363" y1="794" x2="389" y2="794"/>
+  <text class="pin" x="399" y="781">PA1 / ADC1_IN1</text>
+  <line class="symbol" x1="363" y1="828" x2="389" y2="828"/>
+  <text class="pin" x="399" y="815">PA4 / ADC1_IN4</text>
+  <path class="wire" d="M389 760 H705"/>
+  <path class="wire" d="M389 794 H705"/>
+  <path class="wire" d="M389 828 H705"/>
+  <rect class="module" x="705" y="690" width="276" height="153"/>
+  <text class="ref" x="723" y="717">J3–J5</text>
+  <text class="label" x="778" y="717">Analog sources</text>
+  <text class="small" x="723" y="746">J3: 0–3.3 V → PA0</text>
+  <text class="small" x="723" y="773">J4: 0–3.3 V → PA1</text>
+  <text class="small" x="723" y="800">J5: 0–3.3 V → PA4</text>
+  <rect class="module" x="1022" y="682" width="316" height="67"/>
+  <text class="small" x="1040" y="710">ADC1 regular scan</text>
+  <text class="tiny" x="1040" y="733">Ranks 1–3 → DMA1 Channel 1</text>
+  <rect class="module" x="1022" y="772" width="316" height="67"/>
+  <text class="small" x="1040" y="800">Circular buffer in SRAM</text>
+  <text class="tiny" x="1040" y="823">CPU reads completed half only</text>
+  <path class="internal" d="M981 715 H1022"/>
+  <path class="internal" d="M1180 749 V772"/>
+  <text class="tiny" x="78" y="851">All analog source returns connect to MCU GND. Do not change PA4 from analog mode while it is used as ADC1_IN4.</text>
+
+  <rect class="note" x="58" y="874" width="1324" height="26"/>
+  <text class="tiny" x="76" y="892">Common debug wiring: ST-Link SWDIO → PA13, SWCLK → PA14, GND → board GND. Keep grounds shared; verify UART adapter logic voltage before connecting.</text>
+</svg>
